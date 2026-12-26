@@ -6,7 +6,7 @@ local DISCOVERY_REQUEST_TIMEOUT_SECS = 2
 local MAX_CONCURRENT_PROBES = 8
 
 local function responseLooksLikeAppHealth(decoded: any): boolean
-	return type(decoded) == "table" and decoded.app == "ISpooferMotion"
+	return type(decoded) == "table" and decoded.app == "RokoriMotion"
 end
 
 local function probeUrl(
@@ -143,13 +143,13 @@ local function discoverServer(): (boolean, boolean, string?)
 	local reason
 	if statsRef.wrongApp > 0 then
 		reason = string.format(
-			"Found a server on ports %d-%d but it isn't ISpooferMotion. Close other apps using these ports.",
+			"Found a server on ports %d-%d but it isn't RokoriMotion. Close other apps using these ports.",
 			portStart,
 			portEnd
 		)
 	else
 		reason = string.format(
-			"No desktop app found on ports %d-%d. Make sure ISpooferMotion is running and Roblox Studio HTTP requests are enabled.",
+			"No desktop app found on ports %d-%d. Make sure RokoriMotion is running and Roblox Studio HTTP requests are enabled.",
 			portStart,
 			portEnd
 		)
