@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "ISpooferMotion",
+  "productName": "RokoriMotion",
   "version": "2.8.0",
-  "identifier": "ISpooferMotion-V2",
+  "identifier": "RokoriMotion-V2",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:5173",
@@ -50,7 +50,7 @@
   "bundle": {
     "active": true,
     "createUpdaterArtifacts": true,
-    "resources": ["../dist-plugin/ISpooferMotion.rbxmx"],
+    "resources": ["../dist-plugin/RokoriMotion.rbxmx"],
     "windows": {
       "nsis": {
         "installerIcon": "assets/app_icon.ico",
@@ -68,12 +68,12 @@
   "plugins": {
     "deep-link": {
       "desktop": {
-        "schemes": ["ispoofermotion"]
+        "schemes": ["rokorimotion"]
       }
     },
     "updater": {
       "endpoints": [
-        "https://github.com/ISpooferMotion/ISpooferMotion-V2/releases/latest/download/latest.json"
+        "https://github.com/xxm-cmyk/IRokoriMotion-V2/releases/latest/download/latest.json"
       ],
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDM4MzdCNUNFNjEwQTk5Q0QKUldUTm1RcGh6clUzT0hxaXlYR3BFK0tIck5jTDFrelgweFVaUDNHSG92TnpBWmJFTFd6MFQvdlYK"
     }
