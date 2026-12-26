@@ -352,7 +352,7 @@ export default function AccountsView() {
                       {user.displayName || user.name}
                     </span>
                     <span className="text-xs text-muted-foreground">
-                      ID: {user.id} · Auto-detected
+                      ID: {user.id} · Saved profile
                     </span>
                   </div>
                   <span className="text-[10px] text-primary bg-primary/10 px-2 py-1 rounded-full font-semibold shrink-0">
