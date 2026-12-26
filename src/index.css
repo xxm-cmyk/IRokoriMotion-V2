@@ -190,10 +190,10 @@ input[type='number'] {
 }
 
 .dark {
-  --bg-base: #0b0b0c;
-  --bg-surface: #111113;
-  --bg-elevated: #18181b;
-  --bg-hover: #202024;
+  --bg-base: #0b1020;
+  --bg-surface: #111a2e;
+  --bg-elevated: #1a2742;
+  --bg-hover: #243454;
 
   --text-primary: #fafafa;
   --text-secondary: #c7c7cc;
@@ -204,8 +204,8 @@ input[type='number'] {
 
   --danger: #e5484d;
 
-  --border-subtle: #232327;
-  --border-strong: #323238;
+  --border-subtle: #263653;
+  --border-strong: #35496b;
 
   --background: var(--bg-base);
   --foreground: var(--text-primary);
