@@ -44,27 +44,14 @@ pub async fn close_splashscreen(app: AppHandle) -> bool {
     }
 }
 
-fn roblox_plugins_dirs() -> Vec<PathBuf> {
-    let mut dirs = Vec::new();
-
-    #[cfg(target_os = "windows")]
-    {
-        if let Ok(local) = std::env::var("LOCALAPPDATA") {
-            dirs.push(PathBuf::from(local).join("Roblox").join("Plugins"));
-        }
-        if let Ok(userprofile) = std::env::var("USERPROFILE") {
-            dirs.push(PathBuf::from(userprofile).join("Documents").join("Roblox").join("Plugins"));
-        }
-    }
-
-    #[cfg(target_os = "macos")]
-    {
-        if let Ok(home) = std::env::var("HOME") {
-            dirs.push(PathBuf::from(home).join("Documents").join("Roblox").join("Plugins"));
-        }
-    }
-
-    dirs
+fn rokori_plugins_dirs() -> Vec<PathBuf> {
+    // Rokori Studio's per-user plugin directory has not been publicly documented.
+    // Require an explicit path rather than accidentally installing into Roblox Studio.
+    std::env::var_os("ROKORI_STUDIO_PLUGINS_DIR")
+        .filter(|value| !value.is_empty())
+        .map(PathBuf::from)
+        .into_iter()
+        .collect()
 }
 
 fn is_owned_plugin_file_name(file_name: &str) -> bool {
@@ -149,7 +136,7 @@ pub async fn sync_roblox_plugin(app: AppHandle) -> crate::error::Result<bool> {
 
     log::info!("Found plugin resource at {:?}", resource_path);
 
-    let dest_dirs = roblox_plugins_dirs();
+    let dest_dirs = rokori_plugins_dirs();
     if dest_dirs.is_empty() {
         log::warn!("Could not determine Rokori Studio plugins directory for this OS.");
         return Ok(false);
@@ -238,7 +225,7 @@ pub async fn sync_roblox_plugin(app: AppHandle) -> crate::error::Result<bool> {
 }
 
 pub fn uninstall_roblox_plugin() {
-    for dest_dir in roblox_plugins_dirs() {
+    for dest_dir in rokori_plugins_dirs() {
         if let Ok(entries) = std::fs::read_dir(&dest_dir) {
             for entry in entries.flatten() {
                 if let Some(file_name) = entry.file_name().to_str() {
