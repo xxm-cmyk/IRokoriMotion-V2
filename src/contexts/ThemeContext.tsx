@@ -39,7 +39,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   });
 
   const [accentColor, setAccentColor] = useState<string>(() => {
-    return readSetting('accentColor') || '#10b981';
+    return readSetting('accentColor') || '#6688ff';
   });
 
   useEffect(() => {
