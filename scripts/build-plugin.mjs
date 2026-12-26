@@ -17,7 +17,7 @@ if (
   nextVersionSource === currentVersionSource &&
   !currentVersionSource.includes(`"${packageJson.version}"`)
 ) {
-  throw new Error('Could not update the Roblox plugin version.');
+  throw new Error('Could not update the Rokori plugin version.');
 }
 writeFileSync(versionLuauPath, nextVersionSource, 'utf8');
 
@@ -64,7 +64,7 @@ async function buildPlugin() {
 	<External>nil</External>
 	<Item class="Script" referent="${referent}">
 		<Properties>
-			<string name="Name">ISpooferMotion</string>
+			<string name="Name">RokoriMotion</string>
 			<ProtectedString name="Source"><![CDATA[${safeSource}]]></ProtectedString>
 			<bool name="Disabled">false</bool>
 		</Properties>
@@ -78,18 +78,18 @@ async function buildPlugin() {
     const pluginBuildDir = join(pluginRoot, '.generated');
     mkdirSync(pluginBuildDir, { recursive: true });
 
-    const generatedSourcePath = join(pluginBuildDir, 'ISpooferMotion.generated.luau');
+    const generatedSourcePath = join(pluginBuildDir, 'RokoriMotion.generated.luau');
     writeFileSync(generatedSourcePath, rawLuaSource, 'utf8');
 
-    const outPath = join(outDir, 'ISpooferMotion.rbxmx');
+    const outPath = join(outDir, 'RokoriMotion.rbxmx');
     writeFileSync(outPath, rbxmx, 'utf8');
 
     const kb = (rawLuaSource.length / 1024).toFixed(1);
 
     console.log(`    Plugin built successfully`);
     console.log(`    Source      : plugin/plugin.luau + includes  (${kb} KB)`);
-    console.log(`    Lint source : plugin/.generated/ISpooferMotion.generated.luau`);
-    console.log(`    Output      : dist-plugin/ISpooferMotion.rbxmx`);
+    console.log(`    Lint source : plugin/.generated/RokoriMotion.generated.luau`);
+    console.log(`    Output      : dist-plugin/RokoriMotion.rbxmx`);
     console.log(``);
   } catch (err) {
     console.error('Failed to build plugin:', err);
