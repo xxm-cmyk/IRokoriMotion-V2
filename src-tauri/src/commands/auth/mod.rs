@@ -16,7 +16,18 @@ pub use validation::{
 };
 
 pub(crate) fn sanitize_cookie_value(raw: &str) -> String {
-    raw.trim().trim_matches('"').chars().filter(|c| *c >= '\x20' && *c <= '\x7E').collect()
+    let value = raw.trim().trim_matches('"');
+    let value = value.strip_prefix(".ROBLOSECURITY=").unwrap_or(value).trim();
+
+    // Reject malformed or oversized session values instead of silently changing them.
+    if value.is_empty()
+        || value.len() > 16_384
+        || value.chars().any(|c| !c.is_ascii_graphic() || matches!(c, ';' | ',' | '"' | '\\'))
+    {
+        return String::new();
+    }
+
+    value.to_owned()
 }
 
 #[derive(Deserialize)]
@@ -53,9 +64,10 @@ struct GroupIconItem {
 pub async fn get_cookie_from_roblox_studio(
     user_id: Option<String>,
 ) -> crate::error::Result<Option<String>> {
-    tokio::task::spawn_blocking(move || get_cookie_from_roblox_studio_inner(user_id))
-        .await
-        .map_err(|e| crate::error::AppError::Custom(format!("Task failed: {e}")))?
+    let _ = user_id;
+    // Session cookies are never extracted from Studio credential stores.
+    // Users add their own session through the masked input in the app.
+    Ok(None)
 }
 
 #[tauri::command]
@@ -63,14 +75,10 @@ pub async fn get_cookie_from_roblox_studio(
 pub async fn get_cookie_from_auto_detect(
     user_id: Option<String>,
 ) -> crate::error::Result<Option<String>> {
-    tokio::task::spawn_blocking(move || {
-        if let Some(cookie) = get_cookie_from_roblox_studio_inner(user_id)? {
-            return Ok(Some(cookie));
-        }
-        Ok(get_cookie_from_browser_profiles())
-    })
-    .await
-    .map_err(|e| crate::error::AppError::Custom(format!("Task failed: {e}")))?
+    let _ = user_id;
+    // Do not scan browser profiles or Studio credential stores for session cookies.
+    // Manual entry remains available and is stored in the OS credential vault.
+    Ok(None)
 }
 
 #[tauri::command]
