@@ -189,15 +189,15 @@ local function fetchApiDumpProperties()
 
 			ASSET_PROPERTIES = newAssetProps
 			STRING_SCAN_PROPERTIES = newStringProps
-			logToPlugin("[ISpooferMotion] Live API dump loaded from GitHub.")
+			logToPlugin("[RokoriMotion] Live API dump loaded from GitHub.")
 		else
 			logToPlugin(
-				"[Warning] [ISpooferMotion] Failed to parse live API dump from GitHub; using bundled data."
+				"[Warning] [RokoriMotion] Failed to parse live API dump from GitHub; using bundled data."
 			)
 		end
 	else
 		logToPlugin(
-			"[Warning] [ISpooferMotion] Could not fetch live API dump from GitHub; using bundled data."
+			"[Warning] [RokoriMotion] Could not fetch live API dump from GitHub; using bundled data."
 		)
 	end
 
@@ -233,7 +233,7 @@ local function queuePatchBatch(patches: any)
 	table.insert(deferredPatchBatches, patches)
 	logToPlugin(
 		string.format(
-			"[ISpooferMotion] Deferred %d replacement(s) until the current operation finishes",
+			"[RokoriMotion] Deferred %d replacement(s) until the current operation finishes",
 			#patches
 		)
 	)
@@ -248,7 +248,7 @@ end
 
 local function markConnectionLost(baseUrl: string, reason: string)
 	logToPlugin(
-		"[Warning] [ISpooferMotion] Lost connection to " .. baseUrl .. " (" .. reason .. ")"
+		"[Warning] [RokoriMotion] Lost connection to " .. baseUrl .. " (" .. reason .. ")"
 	)
 	setConnectionStatus(false)
 	setPluginGuiStatus("Lost connection; reconnecting...")
@@ -291,7 +291,7 @@ function startPolling(): ()
 				local connected, changed, reason = discoverServer()
 				lastDiscovery = os.clock()
 				if connected and changed and BASE_URL then
-					logToPlugin("[ISpooferMotion] Connected to " .. BASE_URL)
+					logToPlugin("[RokoriMotion] Connected to " .. BASE_URL)
 					setConnectionStatus(true)
 					setPluginGuiStatus("Waiting for scan or replacements...")
 					task.spawn(fetchApiDumpProperties)
@@ -307,7 +307,7 @@ function startPolling(): ()
 					if not reasonLogged then
 						reasonLogged = true
 						logToPlugin(
-							"[Warning] [ISpooferMotion] "
+							"[Warning] [RokoriMotion] "
 								.. (reason or "Desktop App not found; reconnecting...")
 						)
 					end
@@ -351,7 +351,7 @@ function startPolling(): ()
 							if operationBusy() then
 								deferredScanRequest = decoded
 								logToPlugin(
-									"[ISpooferMotion] Deferred scan request until the current operation finishes"
+									"[RokoriMotion] Deferred scan request until the current operation finishes"
 								)
 							else
 								startRequestedScan(decoded)
