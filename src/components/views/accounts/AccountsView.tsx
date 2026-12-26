@@ -134,7 +134,7 @@ export default function AccountsView() {
       setIsAddOpen(false);
       setNewCookie('');
       setNewApiKey('');
-      logIsm('success', 'Roblox account added.', true);
+      logIsm('success', 'RokoriMotion account added.', true);
     } catch (e: any) {
       logIsm('error', `Could not add account: ${e.message || String(e)}`, true);
     } finally {
@@ -231,7 +231,7 @@ export default function AccountsView() {
         permissionGranted = permission === 'granted';
       }
       if (permissionGranted) {
-        sendNotification({ title: 'ISpooferMotion', body: msg });
+        sendNotification({ title: 'RokoriMotion', body: msg });
       } else {
         logIsm('success', msg, true);
       }
@@ -267,6 +267,7 @@ export default function AccountsView() {
                           placeholder={t('accounts.cookiePlaceholder')}
                           className="h-8 text-xs bg-bg-base/70"
                         />
+                        <p className="text-[10px] leading-relaxed text-text-muted">Session cookie is sensitive. It is validated securely and stored in the system credential vault. Never share it with anyone.</p>
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <Label className="text-xs font-semibold">{t('accounts.apiKeyLabel')}</Label>
@@ -389,6 +390,7 @@ export default function AccountsView() {
                       placeholder={t('accounts.cookiePlaceholder')}
                       className="h-8 text-xs bg-bg-base/70"
                     />
+                        <p className="text-[10px] leading-relaxed text-text-muted">Session cookie is sensitive. It is validated securely and stored in the system credential vault. Never share it with anyone.</p>
                   </div>
                   <div className="flex flex-col gap-1.5">
                     <Label className="text-xs font-semibold">{t('accounts.apiKeyLabel')}</Label>
@@ -486,6 +488,7 @@ export default function AccountsView() {
                           onChange={(e) => setNewCookie(e.target.value)}
                           placeholder={t('accounts.cookiePlaceholder')}
                         />
+                        <p className="text-[10px] leading-relaxed text-text-muted">Session cookie is sensitive. It is validated securely and stored in the system credential vault. Never share it with anyone.</p>
                       </div>
                       <div className="flex flex-col gap-2">
                         <Label>{t('accounts.apiKeyLabel')}</Label>
