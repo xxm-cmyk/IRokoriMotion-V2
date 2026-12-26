@@ -284,3 +284,38 @@ input[type='number'] {
 * {
   scrollbar-width: none;
 }
+
+
+/* RokoriMotion visual identity */
+.dark {
+  --bg-base: #080d19;
+  --bg-surface: #0e1728;
+  --bg-elevated: #15233a;
+  --bg-hover: #1d3150;
+  --primary: #4b9cff;
+  --primary-foreground: #071426;
+  --ring: #4b9cff;
+  --border-subtle: #203451;
+  --border-strong: #315174;
+  --sidebar-primary: #4b9cff;
+  --sidebar-primary-foreground: #071426;
+  --sidebar-ring: #4b9cff;
+}
+
+.dark body {
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(35, 112, 204, 0.12), transparent 42%),
+    var(--bg-base);
+}
+
+.dark button:focus-visible,
+.dark input:focus-visible,
+.dark textarea:focus-visible,
+.dark [role='button']:focus-visible {
+  outline-color: #4b9cff;
+}
+
+.dark ::selection {
+  color: #f8fbff;
+  background: rgba(75, 156, 255, 0.34);
+}
