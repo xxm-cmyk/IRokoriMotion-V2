@@ -70,13 +70,13 @@ fn roblox_plugins_dirs() -> Vec<PathBuf> {
 fn is_owned_plugin_file_name(file_name: &str) -> bool {
     if matches!(
         file_name,
-        "ISpooferMotion.rbxmx" | ".ISpooferMotion.rbxmx.tmp" | ".ISpooferMotion.rbxmx.backup"
+        "RokoriMotion.rbxmx" | ".RokoriMotion.rbxmx.tmp" | ".RokoriMotion.rbxmx.backup"
     ) {
         return true;
     }
 
     file_name
-        .strip_prefix("ISpooferMotion (")
+        .strip_prefix("RokoriMotion (")
         .and_then(|rest| rest.strip_suffix(").rbxmx"))
         .is_some_and(|copy_number| {
             !copy_number.is_empty() && copy_number.chars().all(|ch| ch.is_ascii_digit())
@@ -90,29 +90,29 @@ pub async fn sync_roblox_plugin(app: AppHandle) -> crate::error::Result<bool> {
     let sync_lock = SYNC_LOCK.get_or_init(|| tokio::sync::Mutex::new(()));
     let _guard = sync_lock.lock().await;
 
-    log::info!("Starting Roblox plugin sync...");
+    log::info!("Starting Rokori Studio plugin sync...");
 
     let resource_path: Option<PathBuf> = {
         let mut candidates: Vec<PathBuf> = Vec::new();
 
         if let Ok(p) = app
             .path()
-            .resolve("_up_/dist-plugin/ISpooferMotion.rbxmx", tauri::path::BaseDirectory::Resource)
+            .resolve("_up_/dist-plugin/RokoriMotion.rbxmx", tauri::path::BaseDirectory::Resource)
         {
             candidates.push(p);
         }
         if let Ok(p) = app
             .path()
-            .resolve("dist-plugin/ISpooferMotion.rbxmx", tauri::path::BaseDirectory::Resource)
+            .resolve("dist-plugin/RokoriMotion.rbxmx", tauri::path::BaseDirectory::Resource)
         {
             candidates.push(p);
         }
 
         let local_candidates = [
-            PathBuf::from("dist-plugin").join("ISpooferMotion.rbxmx"),
-            PathBuf::from("tmp_clone").join("dist-plugin").join("ISpooferMotion.rbxmx"),
-            PathBuf::from("../dist-plugin").join("ISpooferMotion.rbxmx"),
-            PathBuf::from("../../dist-plugin").join("ISpooferMotion.rbxmx"),
+            PathBuf::from("dist-plugin").join("RokoriMotion.rbxmx"),
+            PathBuf::from("tmp_clone").join("dist-plugin").join("RokoriMotion.rbxmx"),
+            PathBuf::from("../dist-plugin").join("RokoriMotion.rbxmx"),
+            PathBuf::from("../../dist-plugin").join("RokoriMotion.rbxmx"),
         ];
         for c in local_candidates {
             candidates.push(c);
@@ -128,12 +128,12 @@ pub async fn sync_roblox_plugin(app: AppHandle) -> crate::error::Result<bool> {
                     let mut p_tmp = base.clone();
                     p_tmp.push("tmp_clone");
                     p_tmp.push("dist-plugin");
-                    p_tmp.push("ISpooferMotion.rbxmx");
+                    p_tmp.push("RokoriMotion.rbxmx");
                     candidates.push(p_tmp);
 
                     let mut p_root = base.clone();
                     p_root.push("dist-plugin");
-                    p_root.push("ISpooferMotion.rbxmx");
+                    p_root.push("RokoriMotion.rbxmx");
                     candidates.push(p_root);
                 }
             }
@@ -151,7 +151,7 @@ pub async fn sync_roblox_plugin(app: AppHandle) -> crate::error::Result<bool> {
 
     let dest_dirs = roblox_plugins_dirs();
     if dest_dirs.is_empty() {
-        log::warn!("Could not determine Roblox plugins directory for this OS.");
+        log::warn!("Could not determine Rokori Studio plugins directory for this OS.");
         return Ok(false);
     }
 
@@ -161,25 +161,25 @@ pub async fn sync_roblox_plugin(app: AppHandle) -> crate::error::Result<bool> {
             let _ = tokio::fs::create_dir_all(&dest_dir).await;
         }
 
-        let dest_path = dest_dir.join("ISpooferMotion.rbxmx");
-        let temp_path = dest_dir.join(".ISpooferMotion.rbxmx.tmp");
+        let dest_path = dest_dir.join("RokoriMotion.rbxmx");
+        let temp_path = dest_dir.join(".RokoriMotion.rbxmx.tmp");
         let copied = match tokio::fs::copy(&resource_path, &temp_path).await {
             Ok(bytes) => bytes,
             Err(error) => {
-                log::error!("Failed to stage Roblox plugin update in {:?}: {error}", dest_dir);
+                log::error!("Failed to stage Rokori Studio plugin update in {:?}: {error}", dest_dir);
                 continue;
             }
         };
 
         #[cfg(target_os = "windows")]
         let install_result = {
-            let backup_path = dest_dir.join(".ISpooferMotion.rbxmx.backup");
+            let backup_path = dest_dir.join(".RokoriMotion.rbxmx.backup");
             let _ = tokio::fs::remove_file(&backup_path).await;
             let had_previous = tokio::fs::try_exists(&dest_path).await.unwrap_or(false);
 
             if had_previous {
                 if let Err(error) = tokio::fs::rename(&dest_path, &backup_path).await {
-                    log::error!("Failed to stage existing Roblox plugin for replacement: {error}");
+                    log::error!("Failed to stage existing Rokori Studio plugin for replacement: {error}");
                     let _ = tokio::fs::remove_file(&temp_path).await;
                     continue;
                 }
@@ -198,7 +198,7 @@ pub async fn sync_roblox_plugin(app: AppHandle) -> crate::error::Result<bool> {
                             tokio::fs::rename(&backup_path, &dest_path).await
                         {
                             log::error!(
-                                "Failed to restore previous Roblox plugin after update error: {restore_error}"
+                                "Failed to restore previous Rokori Studio plugin after update error: {restore_error}"
                             );
                         }
                     }
@@ -211,7 +211,7 @@ pub async fn sync_roblox_plugin(app: AppHandle) -> crate::error::Result<bool> {
         let install_result = tokio::fs::rename(&temp_path, &dest_path).await;
 
         if let Err(error) = install_result {
-            log::error!("Failed to install Roblox plugin at {:?}: {error}", dest_path);
+            log::error!("Failed to install Rokori Studio plugin at {:?}: {error}", dest_path);
             let _ = tokio::fs::remove_file(&temp_path).await;
             continue;
         }
