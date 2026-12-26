@@ -11,7 +11,7 @@ pub async fn close_splashscreen(app: AppHandle) -> bool {
             "main",
             tauri::WebviewUrl::App("index.html".into()),
         )
-        .title("ISpooferMotion")
+        .title("RokoriMotion")
         .inner_size(1100.0, 620.0)
         .resizable(true)
         .fullscreen(false)
