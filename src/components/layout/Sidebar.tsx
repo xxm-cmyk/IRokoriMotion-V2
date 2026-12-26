@@ -1,5 +1,5 @@
 import { invoke } from '@tauri-apps/api/core';
-import { History, ScanLine, Settings, Terminal, Users } from 'lucide-react';
+import { History, ScanLine, Settings, Terminal, Users, Waves } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -39,14 +39,11 @@ export default function Sidebar({
   ];
 
   return (
-    <aside className="h-full w-[220px] shrink-0 border-r border-border-subtle bg-bg-surface/30 p-2 flex flex-col relative z-20">
-      <div className="flex h-10 shrink-0 items-center gap-2 mb-2 px-3">
-        <img
-          src="/ism_logo_theme_swap.svg"
-          className="w-7 h-7 object-contain select-none shrink-0"
-          alt="RokoriMotion"
-          draggable={false}
-        />
+    <aside className="h-full w-[232px] shrink-0 border-r border-border-subtle bg-bg-surface/65 backdrop-blur-xl p-3 flex flex-col relative z-20">
+      <div className="flex h-12 shrink-0 items-center gap-3 mb-4 px-2">
+        <div className="w-8 h-8 shrink-0 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center shadow-[0_0_22px_rgba(75,156,255,0.12)]">
+          <Waves size={19} strokeWidth={2.4} className="text-primary" />
+        </div>
         <div className="flex flex-col leading-tight min-w-0">
           <span className="text-[12px] font-semibold tracking-tight text-foreground truncate">
             RokoriMotion
@@ -83,9 +80,9 @@ export default function Sidebar({
               aria-current={isActive ? 'page' : undefined}
               onClick={() => onTabChange(id)}
               className={cn(
-                'w-full text-left h-10 transition-colors duration-150 flex items-center gap-3 rounded-md relative outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer pl-[15px] pr-3',
+                'w-full text-left h-11 transition-all duration-150 flex items-center gap-3 rounded-xl relative outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer pl-[15px] pr-3',
                 isActive
-                  ? 'bg-bg-elevated text-text-primary border border-border-strong shadow-subtle'
+                  ? 'bg-primary/10 text-primary border border-primary/25 shadow-[0_4px_18px_rgba(75,156,255,0.08)]'
                   : 'text-text-secondary hover:text-text-primary hover:bg-bg-elevated/70 border border-transparent',
               )}
             >
