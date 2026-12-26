@@ -67,8 +67,8 @@ local function discoverServer(): (boolean, boolean, string?)
 	if httpOk and not httpEnabled then
 		return false,
 			false,
-			"Roblox HttpService is disabled. Enable 'Allow HTTP Requests' "
-				.. "in Game Settings > Security, then the plugin will connect automatically."
+			"Studio HTTP requests are disabled. Enable 'Allow HTTP Requests' "
+				.. "in the place's Security settings, then the plugin will connect automatically."
 	end
 
 	local results: { { url: string, startedAt: number, health: any } } = {}
@@ -149,7 +149,7 @@ local function discoverServer(): (boolean, boolean, string?)
 		)
 	else
 		reason = string.format(
-			"No desktop app found on ports %d-%d. Make sure RokoriMotion is running and Roblox Studio HTTP requests are enabled.",
+			"No desktop app found on ports %d-%d. Make sure RokoriMotion is running and Studio HTTP requests are enabled.",
 			portStart,
 			portEnd
 		)
