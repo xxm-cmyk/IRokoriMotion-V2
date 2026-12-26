@@ -187,7 +187,7 @@ pub async fn start_server(app_handle: AppHandle) {
             get(|State(state): State<AppState>| async move {
                 let port = *active_bridge_port().read().await;
                 Json(json!({
-                    "app": "ISpooferMotion",
+                    "app": "RokoriMotion",
                     "port": port.unwrap_or(14285),
                     "startedAt": state.started_at,
                     "allowStudioPairing": true
